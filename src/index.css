@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Zen Dots';
+  src: url('/fonts/heading/Zen_Dots/ZenDots-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Rubik Spray Paint';
+  src: url('/fonts/Rubik_Spray_Paint/RubikSprayPaint-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --color-obsidian-bg: #12131a;
+  --color-obsidian-card: #09090b;
+  --color-obsidian-surface: #1a1b22;
+  --color-obsidian-border: rgba(255, 255, 255, 0.08);
+  --color-obsidian-cyan: #00fee6;
+  --color-obsidian-purple: #d2bbff;
+  --color-obsidian-text: #e2e1eb;
+  --color-obsidian-muted: #b9cac6;
+  --color-obsidian-outline: #3a4a47;
+
+  --font-geist: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-spray: "Rubik Spray Paint", system-ui;
+  --font-heading: "Zen Dots", sans-serif;
+}
+
+@layer utilities {
+  .font-spray {
+    font-family: var(--font-spray);
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .grid-pattern {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .glass-panel {
+    background: rgba(9, 9, 11, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 12px rgba(0, 254, 230, 0.35);
+  }
+  .text-glow-purple {
+    text-shadow: 0 0 12px rgba(210, 187, 255, 0.35);
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #00fee6, #d2bbff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00fee6;
+  box-shadow: 0 0 8px #00fee6;
+}
+
+body {
+  background-color: #12131a;
+  color: #e2e1eb;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Modal animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Print / Export PDF styles */
+@media print {
+  /* Hide non-content elements */
+  header, aside, nav, footer,
+  button, [class*="fixed"],
+  [class*="InteractiveCanvas"],
+  [class*="grid-pattern"],
+  [class*="ToastContainer"] {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: #111 !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 1rem !important;
+    max-width: 100% !important;
+  }
+
+  /* Reset dark cards to white */
+  [class*="bg-[#09090b]"],
+  [class*="bg-[#12131a]"] {
+    background: #f8f8f8 !important;
+    border-color: #ddd !important;
+  }
+
+  pre, code {
+    background: #f0f0f0 !important;
+    color: #222 !important;
+    border: 1px solid #ddd !important;
+  }
+
+  h1, h2, h3 {
+    color: #111 !important;
+  }
+
+  p, li, span {
+    color: #333 !important;
+  }
+
+  a {
+    color: #0066cc !important;
+  }
+
+  /* Page breaks */
+  section {
+    page-break-inside: avoid;
+  }
+}
+
+/* Holographic Welcome Dashboard Animations & Effects */
+@keyframes spinClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes floatAndGlow {
+  0%, 100% {
+    transform: translateY(0);
+    filter: drop-shadow(0 5px 15px rgba(0, 254, 230, 0.4)) drop-shadow(0 10px 25px rgba(210, 187, 255, 0.2));
+  }
+  50% {
+    transform: translateY(-8px);
+    filter: drop-shadow(0 15px 30px rgba(0, 254, 230, 0.6)) drop-shadow(0 20px 40px rgba(210, 187, 255, 0.4));
+  }
+}
+
+@keyframes textShine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-spin-clockwise {
+  animation: spinClockwise 12s linear infinite;
+}
+
+.animate-spin-counter-clockwise {
+  animation: spinCounterClockwise 16s linear infinite;
+}
+
+.animate-float-glow {
+  animation: floatAndGlow 6s ease-in-out infinite;
+}
+
+.text-shine {
+  background: linear-gradient(
+    to right,
+    #ffffff 20%,
+    #00fee6 40%,
+    #d2bbff 60%,
+    #ffffff 80%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 5s linear infinite;
+}
+
+.glass-shine-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(9, 9, 11, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-shine-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  pointer-events: none;
+}
+
+.glass-shine-card:hover::before {
+  left: 125%;
+}
+
+.glass-shine-card:hover {
+  border-color: rgba(0, 254, 230, 0.3);
+  box-shadow: 0 0 20px rgba(0, 254, 230, 0.1);
+  transform: translateY(-2px);
+}
+
+/* GlareHover Styles */
+.glare-hover {
+  width: var(--gh-width);
+  height: var(--gh-height);
+  background: var(--gh-bg);
+  border-radius: var(--gh-br);
+  border: 1px solid var(--gh-border);
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.glare-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--gh-angle),
+    hsla(0, 0%, 0%, 0) 60%,
+    var(--gh-rgba) 70%,
+    hsla(0, 0%, 0%, 0),
+    hsla(0, 0%, 0%, 0) 100%
+  );
+  transition: var(--gh-duration) ease;
+  background-size:
+    var(--gh-size) var(--gh-size),
+    100% 100%;
+  background-repeat: no-repeat;
+    background-position:
+      -100% -100%,
+      0 0;
+    pointer-events: none;
+  }
+
+.glare-hover:hover {
+  cursor: pointer;
+}
+
+.glare-hover:hover::before {
+  background-position:
+    100% 100%,
+    0 0;
+}
+
+.glare-hover--play-once::before {
+  transition: none;
+}
+
+.glare-hover--play-once:hover::before {
+  transition: var(--gh-duration) ease;
+  background-position:
+    100% 100%,
+    0 0;
+}
+
+
+
+
