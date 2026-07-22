@@ -88,20 +88,40 @@ export const CookbookPage = () => {
       <hr className="border-white/5 my-10" />
 
       {/* Recipe 3 */}
-      <div className="mb-12">
+      <div className="mb-10">
         <h2 className="text-xl font-bold text-white mb-2 font-grotesk">
-          One-Line Component Scaffolding
+          One-Line Component &amp; Structure Scaffolding
         </h2>
         <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
           Instantly structure standard layouts. Create a component subfolder and scaffold layout pages without writing boilerplate files manually:
         </p>
 
         <CodeBlock
-          code={`# Create the component folder hierarchy\nanshh make f components/charts\n\n# Create ChartWrapper.jsx template in components/charts\nanshh make components ChartWrapper charts\n\n# Create a direct profile page inside pages directory\nanshh make pages Profile`}
+          code={`# Create the component folder hierarchy\nreact make f components/charts\n\n# Create ChartWrapper.jsx template in components/charts\nreact make components ChartWrapper charts\n\n# Create a direct profile page inside pages directory\nreact make pages Profile`}
         />
 
         <p className="text-sm text-[#b9cac6] mt-4 leading-relaxed">
           This maps matching component boilerplates containing export declarations and clean layouts automatically, accelerating implementation speed.
+        </p>
+      </div>
+
+      <hr className="border-white/5 my-10" />
+
+      {/* Recipe 4 */}
+      <div className="mb-12">
+        <h2 className="text-xl font-bold text-white mb-2 font-grotesk">
+          Component Generators &amp; Instant Git Pushing
+        </h2>
+        <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
+          Use dedicated component generators to instantiate loaders, print pages, and form interfaces, then push directly to GitHub:
+        </p>
+
+        <CodeBlock
+          code={`# Scaffold backdrop-blur Loader component\nreact set loader\n\n# Scaffold Socket.IO print queue page\nreact set printer\n\n# Scaffold styled Form with Lucide icons & Toast\nreact set form -name -email -message\n\n# Stage, commit, and push to GitHub remote with gitignore security\nreact push --github`}
+        />
+
+        <p className="text-sm text-[#b9cac6] mt-4 leading-relaxed">
+          These generators construct complete React boilerplates with Lucide icons, state handlers, and socket listeners out-of-the-box.
         </p>
       </div>
     </div>

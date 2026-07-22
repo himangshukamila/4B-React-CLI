@@ -20,7 +20,7 @@ export const CheatsheetModal = ({ isOpen, onClose }) => {
             </div>
             <div>
               <h3 className="text-sm font-bold text-white font-grotesk">Command Cheatsheet</h3>
-              <p className="text-[10px] text-[#b9cac6]/60 font-mono">{CHEATSHEET.length} commands · 4B React CLI</p>
+              <p className="text-[10px] text-[#b9cac6]/60 font-mono">{CHEATSHEET.length} commands · Zenith CLI</p>
             </div>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-lg text-[#b9cac6]/50 hover:text-white hover:bg-white/5 transition-all cursor-pointer">

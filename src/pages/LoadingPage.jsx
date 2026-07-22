@@ -69,7 +69,7 @@ export const LoadingPage = ({ onComplete }) => {
 
       {/* Cinematic Logo Text */}
       <h1 className="cinematic-text text-2xl md:text-4xl tracking-widest text-white font-heading select-none text-glow-cyan text-center uppercase">
-        4B React CLI
+        Zenith CLI
       </h1>
     </div>
   );

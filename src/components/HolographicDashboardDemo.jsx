@@ -46,7 +46,7 @@ export const HolographicDashboardDemo = () => {
       {/* Shimmering Metallic Title */}
       <div className="text-center mb-10 relative z-10">
         <h3 className="text-3xl font-extrabold tracking-tight font-grotesk text-shine mb-2 select-none">
-          4B REACT CLI
+          ZENITH CLI
         </h3>
         <p className="text-xs text-[#b9cac6] max-w-sm mx-auto leading-relaxed">
           The ultimate terminal-bound developer environment for React. Structured with zero-latency builds and modular design presets.

@@ -20,7 +20,7 @@ export const GetCLIModal = ({ isOpen, onClose, onTrigger404 }) => {
           </div>
           <h3 className="text-xl font-bold text-white mb-2 font-grotesk">Get the CLI</h3>
           <p className="text-sm text-[#b9cac6] leading-relaxed mb-6">
-            The <strong className="text-white">4B React CLI</strong> is currently in private access. Connect with the development team to request installation access and receive your setup credentials.
+            The <strong className="text-white">Zenith CLI</strong> is currently in private access. Connect with the development team to request installation access and receive your setup credentials.
           </p>
           <div className="space-y-3 mb-6">
             <button

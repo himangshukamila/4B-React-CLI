@@ -50,7 +50,7 @@ export const Navbar = ({
           className="flex items-center gap-2.5 hover:opacity-90 cursor-pointer"
         >
           <Logo className="w-5.5 h-5.5" />
-          <span className="font-heading text-lg tracking-wide text-white">4B React CLI</span>
+          <span className="font-heading text-lg tracking-wide text-white">Zenith CLI</span>
         </button>
         
         <span className="hidden md:inline-block font-mono text-xs text-[#b9cac6] border border-white/10 px-2 py-0.5 rounded bg-white/5">

@@ -91,11 +91,11 @@ export const GitGuidePage = () => {
         <div className="space-y-8">
           {/* Initial setup push */}
           <div>
-            <h3 className="text-sm font-bold text-[#00fee6] font-mono mb-2">1. Remote Git Pushing (react push)</h3>
+            <h3 className="text-sm font-bold text-[#00fee6] font-mono mb-2">1. Remote Git Pushing &amp; URL Protection (react push)</h3>
             <p className="text-sm text-[#b9cac6] leading-relaxed mb-3">
-              Triggered by calling <code className="text-white font-mono">react push</code>. It automatically checks if git is initialized. If not, it runs the initial setup pipeline:
+              Triggered by calling <code className="text-white font-mono">react push --git &lt;url&gt;</code>, <code className="text-white font-mono">react push --github</code>, or <code className="text-white font-mono">/push</code> inside the Zenith agent loop. It sanitizes remote URLs, enforces <code className="text-white font-mono">.env</code> gitignore safety, and executes:
             </p>
-            <CodeBlock code={`# Push with default commit message ("project setup via anshh CLI")\nreact push\n\n# Push with custom commit message\nreact push -m "feat: initial project scaffold"`} />
+            <CodeBlock code={`# Push with remote URL validation\nreact push --git https://github.com/username/my-repo.git\n\n# Push using default GitHub remote or custom commit message\nreact push --github -m "feat: initial project setup"`} />
             
             <div className="mt-3">
               <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-2">
@@ -106,13 +106,15 @@ export const GitGuidePage = () => {
                 <code className="text-white">git init</code>{"\n"}
                 <code># 2. Check out standard production branch</code>{"\n"}
                 <code className="text-white">git checkout -b main</code>{"\n"}
-                <code># 3. Stage all scaffolding directories</code>{"\n"}
+                <code># 3. Enforce .env Gitignore security rules</code>{"\n"}
+                <code className="text-white">verifyAndSecureGitignore()</code>{"\n"}
+                <code># 4. Stage all scaffolding directories</code>{"\n"}
                 <code className="text-white">git add .</code>{"\n"}
-                <code># 4. Commit workspace using custom message or default fallback</code>{"\n"}
-                <code className="text-white">git commit -m "project setup via anshh CLI"</code>{"\n"}
-                <code># 5. Bind remote repository address (prompts/validates URL if not set)</code>{"\n"}
-                <code className="text-white">git remote add origin &lt;repository_url&gt;</code>{"\n"}
-                <code># 6. Push local main branch to remote origin</code>{"\n"}
+                <code># 5. Commit workspace using custom message or default fallback</code>{"\n"}
+                <code className="text-white">git commit -m "project setup via Zenith CLI"</code>{"\n"}
+                <code># 6. Bind sanitized remote repository address</code>{"\n"}
+                <code className="text-white">git remote add origin &lt;sanitized_url&gt;</code>{"\n"}
+                <code># 7. Push local main branch to remote origin</code>{"\n"}
                 <code className="text-white">git push -u origin main</code>
               </pre>
             </div>
@@ -144,14 +146,14 @@ export const GitGuidePage = () => {
 
           <hr className="border-white/5" />
 
-          {/* Safety parameters */}
+          {/* Security & Safety parameters */}
           <div>
-            <h3 className="text-sm font-bold text-amber-400 font-mono mb-2">⚠️ Safety Guard & Warning Skip tags</h3>
+            <h3 className="text-sm font-bold text-amber-400 font-mono mb-2">⚠️ Automated .env Gitignore &amp; Warning Skip Safeguards</h3>
             <p className="text-sm text-[#b9cac6] leading-relaxed">
-              If you trigger <code className="text-white">react push</code> but haven't modified any local workspace structures, running <code className="text-white">git commit</code> would normally throw a dirty tree exception. 
+              Every project creation and environment configuration command automatically updates your <code className="text-white font-mono">.gitignore</code> file to prevent <code className="text-cyan-400 font-mono">.env</code>, <code className="text-cyan-400 font-mono">.env.local</code>, and API credentials from ever leaking to public Git remotes.
             </p>
             <p className="text-sm text-[#b9cac6] leading-relaxed mt-2">
-              The CLI handles this cleanly: it catches the empty commit status, logs a yellow warning tag (<code className="text-[#fbbf24] font-mono">⚠ skipped</code>) to indicate there was nothing to commit, and safely continues the pipeline to push the current main branch to remote origin.
+              If you trigger <code className="text-white">react push</code> with no new file changes, the CLI catches the empty commit status, logs a yellow warning tag (<code className="text-[#fbbf24] font-mono">⚠ skipped</code>), and safely proceeds to push the main branch without error.
             </p>
           </div>
         </div>

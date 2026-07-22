@@ -10,6 +10,7 @@ export const CommandBuilder = ({ hideHeader = false }) => {
     axios: false,
     toast: false,
     socket: false,
+    printer: false,
     env: false,
     ui: false,
   });
@@ -27,6 +28,7 @@ export const CommandBuilder = ({ hideHeader = false }) => {
     if (flags.axios) parts.push("--axios");
     if (flags.toast) parts.push("--toast");
     if (flags.socket) parts.push("--socket");
+    if (flags.printer) parts.push("--printer");
     if (flags.env) parts.push("--env");
     if (flags.ui) parts.push("--ui");
     if (customPort.trim()) {
@@ -58,7 +60,7 @@ export const CommandBuilder = ({ hideHeader = false }) => {
               Interactive Command Configurator
             </span>
           </div>
-          <span className="text-[10px] font-mono text-[#b9cac6]/40">4B React CLI Builder</span>
+          <span className="text-[10px] font-mono text-[#b9cac6]/40">Zenith CLI Builder</span>
         </div>
       )}
 
@@ -130,6 +132,7 @@ export const CommandBuilder = ({ hideHeader = false }) => {
               { id: "axios", label: "Axios Client", color: "hover:border-blue-500/30" },
               { id: "toast", label: "Toast Notifications", color: "hover:border-orange-500/30" },
               { id: "socket", label: "WebSockets", color: "hover:border-green-500/30" },
+              { id: "printer", label: "Print Queue", color: "hover:border-emerald-500/30" },
               { id: "env", label: "Setup Env", color: "hover:border-yellow-500/30" },
               { id: "ui", label: "Launch UI", color: "hover:border-red-500/30" },
             ].map(({ id, label, color }) => {

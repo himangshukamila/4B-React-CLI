@@ -134,7 +134,7 @@ export const DocsPage = ({ highlightedElement }) => {
           Intro
         </h1>
         <p className="text-base text-[#b9cac6] leading-relaxed">
-          The <strong>4B React CLI</strong> is an open source command-line interface helper built to coordinate Vite + React project structures, configurations, and packages.
+          The <strong>Zenith CLI</strong> is an open source command-line interface helper built to coordinate Vite + React project structures, configurations, and packages.
         </p>
 
         {/* Small version tag row */}
@@ -155,7 +155,7 @@ export const DocsPage = ({ highlightedElement }) => {
         <SectionHeading num="1" id="getting-started">Getting Started</SectionHeading>
 
         <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
-          This documentation is a comprehensive reference guide to installing, configuring, and working with the 4B React scaffolder CLI engine.
+          This documentation is a comprehensive reference guide to installing, configuring, and working with the Zenith scaffolder CLI engine.
         </p>
 
         {/* List structure */}
@@ -179,8 +179,60 @@ export const DocsPage = ({ highlightedElement }) => {
             code={`# Provide execution permissions to bin scripts\nchmod +x bin/index.js bin/get.js\n\n# Install local dependencies\nnpm install\n\n# Link packages globally\nnpm link`}
           />
           <Callout type="note">
-            The <code className="text-[#00fee6] font-mono">npm link</code> command binds the package globally on your system, linking all global command definitions directly to the local dev files.
+            The <code className="text-[#00fee6] font-mono">npm link</code> command binds the package globally on your system, registering the binary commands (<code className="text-white font-mono">zenith</code>, <code className="text-white font-mono">react</code>, <code className="text-white font-mono">anshh</code>, and <code className="text-white font-mono">pkg</code>) directly to your PATH.
           </Callout>
+        </div>
+
+        {/* Sub-item: Zenith Interactive Agent Hub */}
+        <div className="scroll-mt-24 mb-8">
+          <SubSectionHeading id="zenith-agent" isHighlighted={highlightedElement === "zenith-agent"}>
+            Zenith Interactive Agent Welcome Hub
+          </SubSectionHeading>
+          <p className="text-sm text-[#b9cac6] mb-4 leading-relaxed">
+            Invoking <code className="font-mono text-white">zenith</code> (or running <code className="font-mono text-white">react</code> / <code className="font-mono text-white">anshh</code> without arguments) launches the <strong>Zenith Interactive Agent Welcome Hub</strong>. It displays an aligned electric cyan banner and opens a persistent terminal prompt loop (<code className="font-mono text-[#00fee6]">zenith agent ❯</code>) for continuous multi-command workflows.
+          </p>
+          
+          <CodeBlock code={`# Launch Zenith Interactive Agent Hub\nzenith`} />
+
+          <div className="mt-4 p-4 rounded-xl border border-white/5 bg-black/30">
+            <h4 className="text-xs font-mono font-bold text-[#00fee6] mb-3 uppercase tracking-wider">
+              Supported Agent Commands &amp; Actions:
+            </h4>
+            <div className="space-y-2.5 text-xs text-[#b9cac6] leading-relaxed">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-white font-bold min-w-[140px]">&lt;project-name&gt;</code>
+                <span>Triggers the interactive project creation wizard to scaffold a fresh Vite + React app.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-[#00fee6] font-bold min-w-[140px]">/help</code>
+                <span>Prints the complete CLI command reference table directly inside the agent shell.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-[#d2bbff] font-bold min-w-[140px]">/doctor</code>
+                <span>Audits Node/npm compatibility, dependencies, package manager, and <code className="font-mono text-white">.env</code> setup.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-[#7ee787] font-bold min-w-[140px]">/set loader</code>
+                <span>Scaffolds <code className="font-mono text-white">src/components/Loader.jsx</code> with a backdrop-blur spinner overlay.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-[#7ee787] font-bold min-w-[140px]">/set printer</code>
+                <span>Scaffolds <code className="font-mono text-white">src/pages/Printer.jsx</code> with socket image print queueing &amp; <code className="font-mono text-white">react-to-print</code>.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-[#7ee787] font-bold min-w-[140px]">/set form</code>
+                <span>Scaffolds <code className="font-mono text-white">src/components/Form.jsx</code> with Lucide icons, state &amp; Toast notifications.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pb-2 border-b border-white/5">
+                <code className="font-mono text-[#00fee6] font-bold min-w-[140px]">/push</code>
+                <span>Stages, commits, and pushes workspace updates to remote Git repository with URL safety sanitization.</span>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                <code className="font-mono text-rose-400 font-bold min-w-[140px]">/exit</code>
+                <span>Cleanly terminates the interactive Zenith agent loop.</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Sub-item: Setup Command */}
@@ -193,7 +245,7 @@ export const DocsPage = ({ highlightedElement }) => {
           </p>
           <CodeBlock code={`# Launch terminal-interactive setup prompts\nreact my-react-app\n\n# Create a project in the current directory\nreact .\n\n# Scaffolding using flags (non-interactive mode)\nreact my-react-app --tailwind --axios --router --env`} />
           <p className="text-xs text-[#b9cac6]/50 mt-3 font-mono leading-relaxed">
-            * Note: <code className="text-[#d2bbff] font-mono">anshh</code> is mapped as a personal shorthand alias configuration, offering identical prompt and setup behaviors.
+            * Note: <code className="text-[#d2bbff] font-mono">zenith</code> and <code className="text-[#d2bbff] font-mono">anshh</code> are mapped as global command aliases, offering identical prompt and setup behaviors.
           </p>
         </div>
 
@@ -220,9 +272,9 @@ export const DocsPage = ({ highlightedElement }) => {
 
       {/* Section 2: Web UI Configurator */}
       <section id="browser-wizard" className="scroll-mt-24 mb-12">
-        <SectionHeading num="2" id="browser-wizard">Web UI Configurator</SectionHeading>
+        <SectionHeading num="2" id="browser-wizard">Web UI Configurator &amp; Performance</SectionHeading>
         <p className="text-sm text-[#b9cac6] mb-6 leading-relaxed">
-          Instead of responding to terminal prompts, you can configure your new project using a rich, browser-based visual dashboard.
+          Instead of responding to terminal prompts, you can configure your new project using a rich, browser-based visual dashboard powered by single-command batch installation engines.
         </p>
 
         {/* Launch Configurator */}
@@ -242,32 +294,32 @@ export const DocsPage = ({ highlightedElement }) => {
         {/* Package Choices */}
         <div className="scroll-mt-24 mb-8">
           <SubSectionHeading id="ui-packages" isHighlighted={highlightedElement === "ui-packages"}>
-            Visual Configurations
+            Visual Configurations &amp; Batch Speed Engine
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] mb-3 leading-relaxed">
             The visual wizard allows you to check flags to customize your codebase directly:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-[#b9cac6] leading-relaxed">
-            <li><strong>Common Packages:</strong> Tailwind CSS, Axios, Socket.IO Client, Toastify, React Router, QR Code, Webcam, Print Helper, Icons, and Lucide (rendered as flat, clean lift-up design cards).</li>
-            <li><strong>Interactive 3D Parallax Cards:</strong> The <strong>Project Structure</strong> options are rendered as vertical rectangular modules equipped with mouse-tracking 3D tilt effects, each displaying a precise mono badge (e.g. <code className="font-mono text-cyan-400">src/components/</code>, <code className="font-mono text-cyan-400">.env</code>, <code className="font-mono text-cyan-400">src/services/</code>) showing the exact path created.</li>
-            <li><strong>Dev Options:</strong> Configure a persistent custom port for your Vite server, and toggle if you want the server to start automatically after configuration finishes.</li>
-            <li><strong>Branding Design:</strong> Custom concentric 4B branding logo SVG situated directly in the Wizard header bar.</li>
+            <li><strong>Common Packages:</strong> Tailwind CSS, Axios, Socket.IO Client, Toastify, React Router, QR Code, Webcam, Print Helper, Icons, and Lucide.</li>
+            <li><strong>Single-Command Batch Installs:</strong> Replaced sequential per-package installs with a single optimized batch execution call, drastically reducing total setup duration from ~60s down to <strong>2–4 seconds</strong>.</li>
+            <li><strong>Fast Package Manager Auto-Detection:</strong> Automatically detects and uses the fastest installed package manager on your system with priority: <code className="font-mono text-[#00fee6]">bun</code> → <code className="font-mono text-[#00fee6]">pnpm</code> → <code className="font-mono text-[#00fee6]">yarn</code> → <code className="font-mono text-[#00fee6]">npm</code>.</li>
+            <li><strong>Interactive 3D Parallax Cards:</strong> The <strong>Project Structure</strong> options are rendered as vertical rectangular modules equipped with mouse-tracking 3D tilt effects, each displaying a precise mono badge showing target paths.</li>
           </ul>
         </div>
 
         {/* Security & Access */}
         <div className="scroll-mt-24 mb-8">
           <SubSectionHeading id="ui-security" isHighlighted={highlightedElement === "ui-security"}>
-            Security & Safety Constraints
+            Security &amp; Safety Constraints
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] mb-3 leading-relaxed">
-            The setup wizard incorporates security mechanisms to prevent unauthorized network access during setup:
+            The setup wizard and CLI engine incorporate security mechanisms to protect project secrets and network access:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-[#b9cac6] leading-relaxed">
+            <li><strong>Automated .env Gitignore Protection:</strong> Automatically verifies and updates <code className="font-mono text-white">.gitignore</code> on every project creation or environment update to ensure <code className="font-mono text-[#00fee6]">.env</code>, <code className="font-mono text-[#00fee6]">.env.local</code>, and credentials are <strong>never committed or leaked to Git remotes</strong>.</li>
             <li><strong>Localhost Binding:</strong> The wizard server binds strictly to the local loopback interface <code className="font-mono text-white">127.0.0.1</code>.</li>
             <li><strong>Single-use Token:</strong> Access is restricted using a secure session token printed directly to your console.</li>
-            <li><strong>Heartbeat Ping:</strong> Client pings the CLI server every 3 seconds to verify status.</li>
-            <li><strong>Session Expiration & Lost Connection Protection:</strong> If the connection closes or is lost (10-minute timeout or server shutdown), the interface immediately locks down and renders a full-screen blur overlay displaying <strong className="text-rose-400">"Session Expired: Time Limit Exceeded"</strong> or <strong className="text-rose-400">"Connection Lost"</strong> to prevent invalid configurations.</li>
+            <li><strong>Heartbeat Ping &amp; Lost Connection Protection:</strong> Client pings the CLI server every 3 seconds. If lost or timed out, a full-screen blur overlay renders <strong className="text-rose-400">"Session Expired"</strong> or <strong className="text-rose-400">"Connection Lost"</strong> to prevent invalid states.</li>
           </ul>
         </div>
 
@@ -330,13 +382,51 @@ export const DocsPage = ({ highlightedElement }) => {
           <RelatedCommands items={[{ label: "react watch", id: "command-watch" }, { label: "react env", id: "command-env" }, { label: "react list -c", id: "command-list" }]} />
         </div>
 
+        {/* Component & Boilerplate Generators */}
+        <div className="scroll-mt-24 mb-10">
+          <SubSectionHeading id="command-set-generators" isHighlighted={highlightedElement === "command-set-generators"}>
+            react set [loader / printer / form]
+          </SubSectionHeading>
+          <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
+            Production-grade component and page boilerplate generators that instantiate responsive layouts with zero manual overhead:
+          </p>
+
+          <div className="space-y-4">
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30">
+              <h4 className="text-xs font-mono font-bold text-[#7ee787] mb-1">Backdrop Blur Loader Generator (set loader)</h4>
+              <p className="text-xs text-[#b9cac6] leading-relaxed mb-3">
+                Scaffolds <code className="text-white font-mono">src/components/Loader.jsx</code> featuring a pure Tailwind CSS overlay (<code className="text-[#00fee6] font-mono">absolute inset-0 z-30 bg-[#060818]/80 backdrop-blur-sm</code>), animated spinner, and customizable <code className="text-white font-mono">text</code> prop.
+              </p>
+              <CodeBlock code={`react set loader\n# or inside zenith agent loop\n/set loader`} />
+            </div>
+
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30">
+              <h4 className="text-xs font-mono font-bold text-[#7ee787] mb-1">Print Queue Page Generator (set printer)</h4>
+              <p className="text-xs text-[#b9cac6] leading-relaxed mb-3">
+                Scaffolds <code className="text-white font-mono">src/pages/Printer.jsx</code> pre-wired with Socket.IO <code className="text-[#00fee6] font-mono">"print-image"</code> event listeners, real-time image preview queueing, and native browser printing via <code className="text-white font-mono">react-to-print</code> (<code className="text-white font-mono">useReactToPrint</code>). Automatically creates <code className="text-white font-mono">src/services/socket.js</code> if missing.
+              </p>
+              <CodeBlock code={`react set printer\n# or inside zenith agent loop\n/set printer`} />
+            </div>
+
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30">
+              <h4 className="text-xs font-mono font-bold text-[#7ee787] mb-1">Styled Form Generator (set form)</h4>
+              <p className="text-xs text-[#b9cac6] leading-relaxed mb-3">
+                Scaffolds <code className="text-white font-mono">src/components/Form.jsx</code> pre-configured with Lucide React field icons, form state handlers, submission spinners, and <code className="text-white font-mono">react-hot-toast</code> notifications.
+              </p>
+              <CodeBlock code={`react set form -name -email -message\n# or inside zenith agent loop\n/set form`} />
+            </div>
+          </div>
+
+          <RelatedCommands items={[{ label: "react set --font", id: "command-set" }, { label: "react make", id: "command-make" }]} />
+        </div>
+
         {/* Set Configurator */}
         <div className="scroll-mt-24 mb-10">
           <SubSectionHeading id="command-set" isHighlighted={highlightedElement === "command-set"}>
             react set [--font / --image]
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
-            Custom project configuration commands that scan local public folders and dynamically generate structural integrations or path exports:
+            Custom project asset configuration commands that scan local public folders and dynamically generate structural integrations or path exports:
           </p>
           
           <div className="space-y-6">
@@ -351,7 +441,7 @@ export const DocsPage = ({ highlightedElement }) => {
             <div>
               <h4 className="text-xs font-mono font-bold text-[#d2bbff] mb-1">Image Constants Exporter (--image)</h4>
               <p className="text-xs text-[#b9cac6] leading-relaxed mb-2">
-                Scans the <code className="text-white">public/images/</code> folder recursively and generates a constants file at <code className="text-white">src/constants/images.js</code> (or <code className="text-white">.ts</code>), mapping all image files to clean exported variables to prevent hardcoded path bugs.
+                Scans the <code className="text-white">public/images/</code> folder recursively and generates an asset mapping file at <code className="text-white">src/utils/images.js</code> (or <code className="text-white">src/constants/images.js</code>), mapping all image files to clean exported variables to prevent hardcoded path bugs.
               </p>
               <CodeBlock code={`react set --image`} />
               
@@ -360,7 +450,7 @@ export const DocsPage = ({ highlightedElement }) => {
               </div>
               <CodeBlock
                 language="javascript"
-                code={`// src/constants/images.js\nexport const IMAGES = {\n  heroBanner: '/images/hero-banner.png',\n  logoSymbol: '/images/logo-symbol.svg',\n};`}
+                code={`// src/utils/images.js\nexport const images = {\n  heroBanner: '/images/hero-banner.png',\n  logoSymbol: '/images/logo-symbol.svg',\n};`}
               />
             </div>
           </div>
@@ -522,23 +612,24 @@ export const DocsPage = ({ highlightedElement }) => {
         {/* Initial Setup Push */}
         <div className="scroll-mt-24 mb-10">
           <SubSectionHeading id="git-initial-push" isHighlighted={highlightedElement === "git-initial-push"}>
-            Git Push Wrapper
+            Git Remote Setup &amp; URL Sanitization
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
-            Calling <code className="font-mono text-white">react push</code> instantly initializes Git (if not already done), stages all files, creates a commit (default message: <code className="font-mono text-cyan-400">"project setup via anshh CLI"</code>), adds/checks remote tracking URLs, and pushes:
+            Calling <code className="font-mono text-white">react push --git &lt;url&gt;</code> (or running <code className="font-mono text-white">/push</code> inside the Zenith agent) initializes Git, validates/sanitizes the remote origin URL to prevent unsafe git transports, ensures <code className="font-mono text-white">.env</code> is added to <code className="font-mono text-white">.gitignore</code>, stages files, creates a commit, and pushes:
           </p>
-          <CodeBlock code={`react push`} />
+          <CodeBlock code={`# Push to a specified remote GitHub origin\nreact push --git https://github.com/username/my-repo.git\n\n# Or push directly using the shorthand github flag\nreact push --github`} />
           
           <div className="mt-3">
             <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-1">
-              Under-the-Hood Operations:
+              Under-the-Hood Sequence:
             </p>
             <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-white/70 space-y-1">
               <code>git init</code>{"\n"}
               <code>git checkout -b main</code>{"\n"}
+              <code># Automatic .env Gitignore check</code>{"\n"}
               <code>git add .</code>{"\n"}
-              <code>git commit -m "project setup via anshh CLI"</code>{"\n"}
-              <code>git remote add origin &lt;url&gt;</code>{"\n"}
+              <code>git commit -m "project setup via Zenith CLI"</code>{"\n"}
+              <code>git remote add origin &lt;sanitized_url&gt;</code>{"\n"}
               <code>git push -u origin main</code>
             </pre>
           </div>
@@ -548,12 +639,12 @@ export const DocsPage = ({ highlightedElement }) => {
         {/* Subsequent Updates */}
         <div className="scroll-mt-24 mb-10">
           <SubSectionHeading id="git-subsequent-push" isHighlighted={highlightedElement === "git-subsequent-push"}>
-            Push Custom Message
+            Push Custom Message &amp; Smart Diffs
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
             Pass the <code className="font-mono text-white">-m</code> or <code className="font-mono text-white">--message</code> tag to supply a customized commit log during staging and push cycles:
           </p>
-          <CodeBlock code={`react push -m "feat: initial project scaffold"`} />
+          <CodeBlock code={`# Push with custom commit message\nreact push -m "feat: setup printer socket queue"`} />
           
           <div className="mt-3">
             <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-1">
@@ -561,13 +652,13 @@ export const DocsPage = ({ highlightedElement }) => {
             </p>
             <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-white/70 space-y-1">
               <code>git add .</code>{"\n"}
-              <code>git commit -m "feat: initial project scaffold"</code>{"\n"}
+              <code>git commit -m "feat: setup printer socket queue"</code>{"\n"}
               <code>git push</code>
             </pre>
           </div>
 
           <div className="mt-4 px-4 py-3 rounded-lg bg-[#fbbf24]/5 border border-[#fbbf24]/10 text-xs text-[#fbbf24]/80 leading-relaxed">
-            <strong>No Changes Safeguard:</strong> If <code className="font-mono">git commit</code> yields no changes (nothing to commit), the CLI logs a yellow warning skip tag (<code className="font-mono text-[#fbbf24]">⚠ skipped</code>) and safely proceeds to push the main branch.
+            <strong>No Changes Safeguard:</strong> If <code className="font-mono">git commit</code> yields no changes (nothing to commit), the CLI logs a yellow warning skip tag (<code className="font-mono text-[#fbbf24]">⚠ skipped</code>) and safely proceeds to push the main branch without throwing errors.
           </div>
           <RelatedCommands items={[{ label: "react list -c", id: "command-list" }, { label: "react watch", id: "command-watch" }]} />
         </div>

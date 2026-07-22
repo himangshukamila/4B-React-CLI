@@ -2,24 +2,26 @@ import React from "react";
 
 export const BenchmarksPage = () => {
   const speedData = [
-    { name: "anshh CLI", time: 0.8, color: "bg-[#00fee6]", width: "20%" },
+    { name: "Zenith CLI", time: 0.8, color: "bg-[#00fee6]", width: "20%" },
     { name: "npm create vite@latest", time: 3.2, color: "bg-[#d2bbff]", width: "65%" },
     { name: "create-react-app", time: 45.0, color: "bg-[#545a69]", width: "100%" },
   ];
 
   const sizeData = [
-    { name: "anshh Base Layout", size: "48 KB" },
+    { name: "Zenith Base Layout", size: "48 KB" },
     { name: "Vite React Template", size: "128 KB" },
     { name: "CRA Default build", size: "320 KB" },
   ];
 
   const featureComparison = [
-    { feature: "Auto Tailwind Config", cli: "Yes", vite: "No", cra: "No" },
-    { feature: "Router Layout Scaffolding", cli: "Yes", vite: "No", cra: "No" },
-    { feature: "Built-in API Watcher Server", cli: "Yes", vite: "No", cra: "No" },
-    { feature: "Interactive Browser UI Setup", cli: "Yes", vite: "No", cra: "No" },
-    { feature: "Pre-wired WebSocket Boilerplate", cli: "Yes", vite: "No", cra: "No" },
-    { feature: "Local Environment Key Rotation", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Zenith Interactive Agent Hub", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Single-Command Batch Installs (2-4s)", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Auto Package Manager (bun/pnpm/yarn)", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Automated .env Gitignore Security", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Component Generators (loader/printer/form)", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Font & Image Asset Exporters", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Built-in API Watcher Interceptor", cli: "Yes", vite: "No", cra: "No" },
+    { feature: "Git Remote Automation & URL Check", cli: "Yes", vite: "No", cra: "No" },
   ];
 
   return (
@@ -30,7 +32,7 @@ export const BenchmarksPage = () => {
           Performance Benchmarks
         </h1>
         <p className="text-sm text-[#b9cac6] leading-relaxed">
-          Comparing generation speed, build sizes, and memory parameters between anshh CLI and traditional bundlers.
+          Comparing generation speed, build sizes, and engine optimizations between Zenith CLI and traditional bundlers.
         </p>
       </div>
 
@@ -39,10 +41,10 @@ export const BenchmarksPage = () => {
       {/* Speed section */}
       <div className="mb-10">
         <h2 className="text-xl font-bold text-white mb-4 font-grotesk">
-          Project Creation Time
+          Project Creation &amp; Batch Install Time
         </h2>
         <p className="text-sm text-[#b9cac6] leading-relaxed mb-6">
-          Average duration measured to clone, extract templates, and execute internal configurations (shorter is better):
+          Average duration measured to clone, extract templates, batch install dependencies, and execute internal configurations (shorter is better):
         </p>
 
         <div className="space-y-4 p-5 rounded-lg bg-black/40 border border-white/5">
@@ -99,7 +101,7 @@ export const BenchmarksPage = () => {
             <thead>
               <tr className="border-b border-white/5 bg-[#12131a]/40 text-[#b9cac6]">
                 <th className="p-3 font-semibold font-mono uppercase tracking-wider">Features</th>
-                <th className="p-3 font-semibold font-mono uppercase tracking-wider text-[#00fee6] text-center">anshh CLI</th>
+                <th className="p-3 font-semibold font-mono uppercase tracking-wider text-[#00fee6] text-center">Zenith CLI</th>
                 <th className="p-3 font-semibold font-mono uppercase tracking-wider text-center">Vite Base</th>
                 <th className="p-3 font-semibold font-mono uppercase tracking-wider text-center">CRA</th>
               </tr>

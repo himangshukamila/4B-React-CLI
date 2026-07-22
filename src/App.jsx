@@ -39,26 +39,28 @@ export const App = () => {
 
   // Search Database Reference
   const searchDatabase = [
-    { id: "installation", category: "Getting Started", title: "Installation", excerpt: "chmod +x bin/index.js bin/get.js, npm install, npm link" },
-    { id: "setup-command", category: "Getting Started", title: "Setup Command", excerpt: "react my-app, react ., scaffolding flags (anshh alias)" },
-    { id: "ui-launch", category: "Web UI Configurator", title: "Launch UI Wizard", excerpt: "react my-app --ui spins up local browser wizard on port 3002 (anshh alias)" },
-    { id: "ui-packages", category: "Web UI Configurator", title: "Visual Configuration Options", excerpt: "Tailwind CSS, Axios, Router, Toastify, WebSocket, 3D parallax structure cards, path badges" },
-    { id: "ui-security", category: "Web UI Configurator", title: "Security & Safety Constraints", excerpt: "Binds to 127.0.0.1 with temporary single-use token, 3s heartbeat ping and session timeout blur overlay" },
+    { id: "installation", category: "Getting Started", title: "Installation", excerpt: "chmod +x bin/index.js bin/get.js, npm install, npm link, zenith binary" },
+    { id: "zenith-agent", category: "Getting Started", title: "Zenith Interactive Agent Hub", excerpt: "zenith agent prompt loop, /help, /doctor, /set loader, /set printer, /set form, /push, /exit" },
+    { id: "setup-command", category: "Getting Started", title: "Setup Command", excerpt: "react my-app, zenith my-app, anshh my-app, interactive terminal setup loop" },
+    { id: "ui-launch", category: "Web UI Configurator", title: "Launch UI Wizard", excerpt: "react my-app --ui spins up local browser wizard on port 3002" },
+    { id: "ui-packages", category: "Web UI Configurator", title: "Visual Configuration Options", excerpt: "Tailwind CSS, Axios, Router, Toastify, WebSocket, 3D parallax structure cards, path badges, batch package installs, bun/pnpm/yarn auto-detection" },
+    { id: "ui-security", category: "Web UI Configurator", title: "Security & Safety Constraints", excerpt: "Binds to 127.0.0.1 with temporary single-use token, 3s heartbeat ping, session timeout blur overlay, automatic .env gitignore protection" },
     { id: "command-run", category: "Command Suite", title: "react run (Dev Server)", excerpt: "Runs npm run dev -- --host 0.0.0.0, optional --port flag" },
-    { id: "command-set", category: "Command Suite", title: "react set [--font / --image] (Asset Configurator)", excerpt: "Scans local directories to generate @font-face registrations or export image path constants" },
-    { id: "command-env", category: "Command Suite", title: "react env [list/add/remove]", excerpt: "Rotates and views environment variables in local .env" },
+    { id: "command-set-generators", category: "Command Suite", title: "react set [loader/printer/form] (Component Generators)", excerpt: "Scaffolds src/components/Loader.jsx, src/pages/Printer.jsx with socket queue, or styled React Form with Lucide field icons" },
+    { id: "command-set", category: "Command Suite", title: "react set [--font / --image] (Asset Configurator)", excerpt: "Scans local directories to generate @font-face registrations or export src/utils/images.js constants map" },
+    { id: "command-env", category: "Command Suite", title: "react env [list/add/remove]", excerpt: "Rotates and views environment variables in local .env with automatic .gitignore security enforcement" },
     { id: "command-make", category: "Command Suite", title: "react make [f/dir/file]", excerpt: "Scaffolds folders and template files under src/ directory" },
-    { id: "command-asset", category: "Command Suite", title: "react asset (Images & Fonts)", excerpt: "Scaffolds public/assets/images/ and public/assets/fonts/ structures" },
-    { id: "command-doctor", category: "Command Suite", title: "react doctor (Project Diagnostics)", excerpt: "Checks Node version, npm version, react dependencies, and import configurations" },
+    { id: "command-asset", category: "Command Suite", title: "react asset (Images & Fonts)", excerpt: "Scaffolds public/images/ and public/fonts/ structures" },
+    { id: "command-doctor", category: "Command Suite", title: "react doctor / /doctor (Project Diagnostics)", excerpt: "Audits Node version, package manager, react dependencies, and .env security setup" },
     { id: "command-update", category: "Command Suite", title: "react update (Dependencies Audit)", excerpt: "Checks npm registry for outdated dependencies in package.json" },
     { id: "command-list", category: "Command Suite", title: "react list -c (Help Menu)", excerpt: "Lists all CLI commands available globally" },
     { id: "command-watch", category: "Modules", title: "react watch (Logs Interceptor)", excerpt: "Intercepts browser fetch and Axios XHR request responses via anshh-watch/ directory client" },
     { id: "socket-diagnostics", category: "Modules", title: "Client WebSocket Diagnostics", excerpt: "WebSocket server client boilerplate helper setup service socket.js" },
-    { id: "favicon-title", category: "Getting Started", title: "Brand Scaffolding & Favicons", excerpt: "dynamic title modification, capitalized project folder name, favicon.svg, vite.svg vector icon replacement" },
-    { id: "quick-file-creator", category: "Web UI Configurator", title: "Quick File Creator panel", excerpt: "pre-scaffold components pages hooks, Enter key bind checklist, folder target filtering, live memory tree sync, Wrapper.jsx, Loader.jsx templates" },
+    { id: "favicon-title", category: "Getting Started", title: "Brand Scaffolding & Favicons", excerpt: "dynamic title modification, capitalized project folder name, favicon.svg vector icon replacement" },
+    { id: "quick-file-creator", category: "Web UI Configurator", title: "Quick File Creator panel", excerpt: "pre-scaffold components pages hooks, Enter key bind checklist, folder target filtering, live memory tree sync, Loader.jsx, Printer.jsx templates" },
     { id: "holographic-welcome", category: "Modules & Diagnostics", title: "Holographic Welcome Dashboard", excerpt: "App.jsx welcome screen template, animated grid backdrops, glassmorphism telemetry stats cards, glowing interactive indicators" },
-    { id: "git-initial-push", category: "Easy Git", title: "Git Push Wrapper", excerpt: "react push configures, stages, commits (default 'project setup via anshh CLI'), and pushes new repository" },
-    { id: "git-subsequent-push", category: "Easy Git", title: "Git Custom Push Updates", excerpt: "react push -m <msg> staging, committing, and pushing update modifications" }
+    { id: "git-initial-push", category: "Easy Git", title: "Git Push Wrapper & Security", excerpt: "react push --git configures, stages, commits, adds remote origin with URL sanitization and .env gitignore protection" },
+    { id: "git-subsequent-push", category: "Easy Git", title: "Git Custom Push Updates", excerpt: "react push --github / react push -m <msg> staging, committing with smart diff summary, and pushing update modifications" }
   ];
 
   // Search filter effect
@@ -106,9 +108,9 @@ export const App = () => {
   useEffect(() => {
     if (currentPage !== "docs") return;
     const allIds = [
-      "installation", "setup-command", "favicon-title",
+      "installation", "zenith-agent", "setup-command", "favicon-title",
       "ui-launch", "ui-packages", "ui-security", "quick-file-creator",
-      "command-run", "command-pkg", "command-env", "command-make",
+      "command-run", "command-set-generators", "command-set", "command-env", "command-make",
       "command-asset", "command-doctor", "command-update", "command-list",
       "command-watch", "socket-diagnostics", "holographic-welcome",
       "git-initial-push", "git-subsequent-push"
@@ -168,6 +170,7 @@ export const App = () => {
       icon: <SquareTerminal size={14} className="text-[#00fee6]" />,
       items: [
         { label: "Installation", targetId: "installation" },
+        { label: "Zenith Agent Hub", targetId: "zenith-agent" },
         { label: "Setup Command", targetId: "setup-command" },
         { label: "Favicon & Title", targetId: "favicon-title" },
       ],
@@ -187,6 +190,7 @@ export const App = () => {
       icon: <Settings size={14} className="text-[#00fee6]" />,
       items: [
         { label: "react run", targetId: "command-run" },
+        { label: "react set component", targetId: "command-set-generators" },
         { label: "react set config", targetId: "command-set" },
         { label: "react env manager", targetId: "command-env" },
         { label: "react make files", targetId: "command-make" },
