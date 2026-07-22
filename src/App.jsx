@@ -230,7 +230,7 @@ export const App = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#12131a] text-[#e2e1eb] font-sans selection:bg-[#00fee6] selection:text-black">
+    <div className="relative min-h-screen bg-[#12131a] text-[#e2e1eb] font-sans selection:bg-[#00fee6] selection:text-black overflow-x-hidden w-full max-w-full">
       {isLoading && <LoadingPage onComplete={() => setIsLoading(false)} />}
       
       {/* Visual Canvas Backdrop */}
@@ -278,7 +278,7 @@ export const App = () => {
           />
 
           {/* Central Content Column */}
-          <main className={`flex-1 min-w-0 px-4 md:px-8 py-8 transition-all duration-300 ${currentPage === "docs" ? "lg:mr-64" : ""}`}>
+          <main className={`flex-1 min-w-0 px-4 md:px-8 py-8 transition-all duration-300 ${currentPage === "docs" ? "xl:mr-64" : ""}`}>
             {currentPage === "docs" && <DocsPage highlightedElement={highlightedElement} />}
             {currentPage === "architecture" && <ArchitecturePage />}
             {currentPage === "cookbook" && <CookbookPage />}

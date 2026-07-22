@@ -23,9 +23,9 @@ export const Sidebar = ({
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Accordion state (all closed by default)
+  // Accordion state (Getting Started open by default)
   const [openGroups, setOpenGroups] = useState({
-    0: false,
+    0: true,
     1: false,
     2: false,
     3: false,
@@ -59,6 +59,14 @@ export const Sidebar = ({
 
   return (
     <>
+      {/* Mobile Menu Backdrop */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-20 lg:hidden animate-[fadeIn_0.2s_ease-out]"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       {/* ── Back to Top ── */}
       <button
         onClick={scrollToTop}

@@ -623,7 +623,7 @@ export const DocsPage = ({ highlightedElement }) => {
             <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-1">
               Under-the-Hood Sequence:
             </p>
-            <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-white/70 space-y-1">
+            <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-white/70 space-y-1 overflow-x-auto custom-scrollbar">
               <code>git init</code>{"\n"}
               <code>git checkout -b main</code>{"\n"}
               <code># Automatic .env Gitignore check</code>{"\n"}
@@ -650,7 +650,7 @@ export const DocsPage = ({ highlightedElement }) => {
             <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-1">
               Steps Executed:
             </p>
-            <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-white/70 space-y-1">
+            <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-white/70 space-y-1 overflow-x-auto custom-scrollbar">
               <code>git add .</code>{"\n"}
               <code>git commit -m "feat: setup printer socket queue"</code>{"\n"}
               <code>git push</code>

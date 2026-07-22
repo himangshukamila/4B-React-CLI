@@ -101,7 +101,7 @@ export const GitGuidePage = () => {
               <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-2">
                 Equivalent Under-the-Hood Sequence:
               </p>
-              <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-[#b9cac6] space-y-1">
+              <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-[#b9cac6] space-y-1 overflow-x-auto custom-scrollbar">
                 <code># 1. Initialize local repository (skipped if already initialized)</code>{"\n"}
                 <code className="text-white">git init</code>{"\n"}
                 <code># 2. Check out standard production branch</code>{"\n"}
@@ -133,7 +133,7 @@ export const GitGuidePage = () => {
               <p className="text-[11px] font-semibold text-[#b9cac6]/60 font-mono uppercase tracking-wider mb-2">
                 Equivalent Under-the-Hood Sequence:
               </p>
-              <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-[#b9cac6] space-y-1">
+              <pre className="p-3 bg-[#09090b] rounded-lg border border-white/5 font-mono text-xs text-[#b9cac6] space-y-1 overflow-x-auto custom-scrollbar">
                 <code># 1. Stage modified structures</code>{"\n"}
                 <code className="text-white">git add .</code>{"\n"}
                 <code># 2. Commit modifications using custom or default message</code>{"\n"}

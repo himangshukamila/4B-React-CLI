@@ -59,17 +59,17 @@ export const Navbar = ({
       </div>
 
       {/* Reactive Search Bar */}
-      <div ref={searchContainerRef} className="relative flex-1 max-w-md mx-6 z-50">
+      <div ref={searchContainerRef} className="relative flex-1 max-w-md mx-2 sm:mx-6 z-50">
         <div className="relative flex items-center bg-[#09090b] border border-white/10 rounded-md px-3 py-1.5 focus-within:border-[#00fee6] focus-within:shadow-[0_0_8px_rgba(0,254,230,0.2)] transition-all">
-          <Search className="text-[#b9cac6] mr-2" size={16} />
+          <Search className="text-[#b9cac6] mr-2 shrink-0" size={15} />
           <input
             ref={searchInputRef}
             type="text"
-            placeholder="Search reference (Press / or ⌘K)..."
+            placeholder="Search docs (Press / or ⌘K)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={() => setIsSearchFocused(true)}
-            className="bg-transparent border-none text-sm text-[#e2e1eb] focus:outline-none w-full placeholder-[#b9cac6]/50 font-mono"
+            className="bg-transparent border-none text-xs sm:text-sm text-[#e2e1eb] focus:outline-none w-full placeholder-[#b9cac6]/50 font-mono"
           />
           {searchQuery && (
             <button
@@ -86,6 +86,7 @@ export const Navbar = ({
         {/* Dropdown matched search results */}
         {isSearchFocused && searchResults.length > 0 && (
           <div className="absolute left-0 right-0 mt-2 bg-[#09090b] border border-white/10 rounded-lg shadow-2xl overflow-hidden max-h-80 overflow-y-auto">
+            
             <div className="p-2 border-b border-white/5 bg-black/25 text-[10px] uppercase font-mono tracking-widest text-[#b9cac6]">
               Matches ({searchResults.length})
             </div>

@@ -34,7 +34,7 @@ export const CookbookPage = () => {
         </p>
 
         {/* Directory structure tree layout */}
-        <pre className="p-4 rounded-lg bg-black/40 border border-white/5 font-mono text-xs text-[#b9cac6] leading-relaxed my-4">
+        <pre className="p-4 rounded-lg bg-black/40 border border-white/5 font-mono text-xs text-[#b9cac6] leading-relaxed my-4 overflow-x-auto custom-scrollbar">
           {`📂 real-time-app
 ├── 📂 public/assets/
 ├── 📂 src/
