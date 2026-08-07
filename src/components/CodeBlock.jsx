@@ -218,7 +218,7 @@ export const CodeBlock = ({ code, language = "bash" }) => {
             {lines.map((line, idx) => (
               <tr
                 key={idx}
-                className="hover:bg-white/[0.02] transition-colors group/line"
+                className="hover:bg-white/2 transition-colors group/line"
               >
                 {/* Line number */}
                 <td className="select-none text-right pr-4 pl-4 py-0 font-mono text-[11px] text-[#b9cac6]/25 group-hover/line:text-[#b9cac6]/50 transition-colors w-8 align-top leading-6 border-r border-white/[0.04]">
