@@ -373,19 +373,187 @@ export const DocsPage = ({ highlightedElement }) => {
         {/* Run */}
         <div className="scroll-mt-24 mb-10">
           <SubSectionHeading id="command-run" isHighlighted={highlightedElement === "command-run"}>
-            react run
+            react run / zenith run (Vite Dev Server &amp; Firefox Dev Edition)
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
-            Launches the Vite development server globally utilizing the <code className="font-mono text-white">--host 0.0.0.0</code> configuration flag. This makes the local dev server accessible to other devices on your local network. You can also specify an optional custom port:
+            Launches the Vite development server globally utilizing the <code className="font-mono text-white">--host 0.0.0.0</code> configuration flag with streaming character startup animation (<code className="font-mono text-[#00fee6]">typeText</code>). Restores native process execution (<code className="font-mono text-white">stdio: 'inherit'</code>) to preserve Vite's interactive keyboard shortcuts (<code className="font-mono text-white">h + enter</code>) and clickable terminal URLs:
           </p>
-          <CodeBlock code={`# Launches dev server globally on default port 5173\nreact run\n\n# Overrides default and binds server to port 3000\nreact run --port 3000`} />
+          <CodeBlock code={`# Launches dev server globally on default port 5173\nreact run\n\n# Launches dev server directly inside Firefox Developer Edition\nreact run -f\n\n# Overrides default and binds server to port 3000\nreact run --port 3000`} />
+          
+          <div className="mt-3 p-3 rounded-lg bg-black/30 border border-white/5 text-xs text-[#b9cac6] leading-relaxed">
+            <strong>Firefox Developer Edition Integration:</strong> Passing the <code className="font-mono text-[#00fee6]">-f</code> flag automatically detects and launches Firefox Developer Edition (<code className="font-mono text-white">firefox-developer-edition</code> / <code className="font-mono text-white">Firefox Developer Edition.app</code>) pointed directly at your active dev server address.
+          </div>
           <RelatedCommands items={[{ label: "react watch", id: "command-watch" }, { label: "react env", id: "command-env" }, { label: "react list -c", id: "command-list" }]} />
+        </div>
+
+        {/* Security Vulnerability Audit */}
+        <div className="scroll-mt-24 mb-10">
+          <SubSectionHeading id="command-audit" isHighlighted={highlightedElement === "command-audit"}>
+            react audit / zenith audit (Security Vulnerability Audit)
+          </SubSectionHeading>
+          <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
+            Performs an interactive security vulnerability analysis of your project's dependency graph powered by <code className="font-mono text-white">npm audit</code> with animated character output streaming:
+          </p>
+
+          <div className="space-y-4 mb-4">
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30 space-y-3">
+              <h4 className="text-xs font-mono font-bold text-[#fb923c]">Core Audit Capabilities:</h4>
+              <ul className="list-disc pl-5 space-y-2 text-xs text-[#b9cac6] leading-relaxed">
+                <li><strong>Categorized Severity Badges:</strong> Groups detected security issues into <code className="text-rose-400 font-mono">critical</code>, <code className="text-orange-400 font-mono">high</code>, <code className="text-yellow-400 font-mono">moderate</code>, <code className="text-blue-400 font-mono">low</code>, and <code className="text-slate-400 font-mono">info</code> badges.</li>
+                <li><strong>Dependency Classification:</strong> Explicitly classifies vulnerabilities as <code className="text-white font-mono">direct dependency</code> vs <code className="text-white/70 font-mono">transitive dependency</code>.</li>
+                <li><strong>Fix Guidance &amp; Semver Tags:</strong> Indicates whether resolution requires a <code className="text-[#7ee787] font-mono">semver compatible</code> update or a <code className="text-amber-400 font-mono">major breaking update</code>.</li>
+                <li><strong>Interactive Auto-Fix:</strong> Prompts <code className="text-[#00fee6] font-mono">"Would you like to run audit fix?"</code>. If confirmed, executes <code className="text-white font-mono">npm audit fix</code>, re-audits the workspace, and prints a final breakdown of <strong>Resolved</strong> vs <strong>Remaining Issues</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          <CodeBlock code={`# Run security vulnerability audit\nreact audit\n# or inside zenith prompt loop\n/audit`} />
+          <RelatedCommands items={[{ label: "react doctor", id: "command-doctor" }, { label: "react update", id: "command-update" }]} />
+        </div>
+
+        {/* Button Generator */}
+        <div className="scroll-mt-24 mb-10">
+          <SubSectionHeading id="command-set-button" isHighlighted={highlightedElement === "command-set-button"}>
+            react set button / make button (Reusable Button Generator)
+          </SubSectionHeading>
+          <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
+            Generates a production-ready, highly customizable <code className="font-mono text-white">src/components/Button.jsx</code> component pre-configured with Tailwind styling, dynamic unit parsing, and state handlers:
+          </p>
+
+          <div className="p-4 rounded-xl border border-white/5 bg-black/30 space-y-3 mb-4">
+            <h4 className="text-xs font-mono font-bold text-[#7ee787]">Supported Props &amp; Unit Parsers:</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[#b9cac6]">
+              <div>
+                <span className="font-mono text-white font-semibold">variant:</span> <code className="text-[#00fee6]">primary | secondary | outline | ghost | danger</code>
+              </div>
+              <div>
+                <span className="font-mono text-white font-semibold">size:</span> <code className="text-[#00fee6]">sm | md | lg</code>
+              </div>
+              <div>
+                <span className="font-mono text-white font-semibold">width:</span> Numeric (e.g. <code className="text-[#d2bbff]">4</code> &rarr; <code className="text-[#d2bbff]">4vw</code>) or string (<code className="text-[#d2bbff]">"10vw"</code>)
+              </div>
+              <div>
+                <span className="font-mono text-white font-semibold">height:</span> Numeric (e.g. <code className="text-[#d2bbff]">3</code> &rarr; <code className="text-[#d2bbff]">3vh</code>) or string (<code className="text-[#d2bbff]">"5vh"</code>)
+              </div>
+              <div>
+                <span className="font-mono text-white font-semibold">textSize:</span> Numeric (e.g. <code className="text-[#d2bbff]">1</code> &rarr; <code className="text-[#d2bbff]">1rem</code>)
+              </div>
+              <div>
+                <span className="font-mono text-white font-semibold">State Props:</span> <code className="text-[#7ee787]">loading</code> (inline spinner), <code className="text-[#7ee787]">disabled</code>, <code className="text-[#7ee787]">fullWidth</code>
+              </div>
+            </div>
+          </div>
+          <CodeBlock code={`react set button\n# or\nanshh make button`} />
+          <RelatedCommands items={[{ label: "react set component", id: "command-set-generators" }, { label: "react make", id: "command-make" }]} />
+        </div>
+
+        {/* Enterprise API Client Generator */}
+        <div className="scroll-mt-24 mb-10">
+          <SubSectionHeading id="command-set-api" isHighlighted={highlightedElement === "command-set-api"}>
+            react set api (Enterprise API Client Generator)
+          </SubSectionHeading>
+          <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
+            Scaffolds or appends an enterprise-grade Axios HTTP client at <code className="font-mono text-white">src/services/api.js</code> featuring flag-driven method generation, 15+ status code error translations, field error extraction, auth token interceptors, and toast de-duplication:
+          </p>
+
+          <div className="space-y-4 mb-4">
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30 space-y-3">
+              <h4 className="text-xs font-mono font-bold text-[#00fee6]">Flag-Driven Method Generation:</h4>
+              <p className="text-xs text-[#b9cac6] leading-relaxed">
+                Specify exact HTTP methods to include: <code className="text-white font-mono">-get -post -put -delete -patch</code>. If <code className="text-white font-mono">api.js</code> already exists, running <code className="text-white font-mono">react set api -put -delete</code> appends new methods without overwriting existing logic.
+              </p>
+              <CodeBlock code={`# Generate API client with GET, POST, and Auth interceptors\nreact set api -get -post -auth\n\n# Append PUT and DELETE methods to existing api.js\nreact set api -put -delete`} />
+            </div>
+
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30 space-y-3">
+              <h4 className="text-xs font-mono font-bold text-[#d2bbff]">Human-Readable Error Translator (getHumanReadableError):</h4>
+              <div className="overflow-x-auto custom-scrollbar">
+                <table className="w-full text-left text-xs border-collapse font-mono">
+                  <thead>
+                    <tr className="border-b border-white/10 text-[#b9cac6]/60">
+                      <th className="py-2 pr-3">Status Code</th>
+                      <th className="py-2">Translated Developer / User Message</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5 text-[#b9cac6]">
+                    <tr>
+                      <td className="py-1.5 pr-3 text-rose-400 font-bold">ERR_NETWORK / Offline</td>
+                      <td className="py-1.5">"We couldn't reach the server. Check your internet connection."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">400 / 422</td>
+                      <td className="py-1.5">Server error message OR "Please check the input fields and try again."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">401 (Auth / Expired)</td>
+                      <td className="py-1.5">If token exists &rarr; "Your session has expired. Please log in again." | Login form &rarr; "Incorrect email or password."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">403 (Forbidden)</td>
+                      <td className="py-1.5">"You don't have access to do this. Contact your administrator."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">404 (Not Found)</td>
+                      <td className="py-1.5">"The requested item was not found or may have been deleted."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">405 (Method Not Allowed)</td>
+                      <td className="py-1.5">"This action is not supported for this resource."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">407 (Proxy Auth)</td>
+                      <td className="py-1.5">"Proxy authentication required. Please authenticate with your proxy server."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">408 (Timeout)</td>
+                      <td className="py-1.5">"Request timed out. The server took too long to respond."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">409 (Conflict)</td>
+                      <td className="py-1.5">"A record already exists with this information."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">413 (Payload Too Large)</td>
+                      <td className="py-1.5">"The uploaded file or request data is too large."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">415 (Unsupported Media)</td>
+                      <td className="py-1.5">"File format or media type is not supported."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-amber-400 font-bold">429 (Rate Limit)</td>
+                      <td className="py-1.5">Reads <code className="text-[#00fee6]">retry-after</code> header &rarr; "Too many attempts. Try again in 30 seconds."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-rose-400 font-bold">502 / 503 / 504</td>
+                      <td className="py-1.5">"The server is temporarily unavailable. Please try again shortly."</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3 text-rose-400 font-bold">5xx (Server Errors)</td>
+                      <td className="py-1.5">"Something went wrong on our end. Please try again in a moment."</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl border border-white/5 bg-black/30 space-y-3">
+              <h4 className="text-xs font-mono font-bold text-[#7ee787]">Advanced API Features:</h4>
+              <ul className="list-disc pl-5 space-y-2 text-xs text-[#b9cac6] leading-relaxed">
+                <li><strong>Inline fieldErrors Extractor:</strong> Automatically extracts validation field maps (<code className="text-white font-mono">error.fieldErrors</code>) from <code className="text-white font-mono">data.errors</code> or <code className="text-white font-mono">data.details</code> for direct form field error highlighting.</li>
+                <li><strong>Optional Auth Interceptor (-auth):</strong> Adds <code className="text-white font-mono">getToken()</code>, <code className="text-white font-mono">clearToken()</code>, <code className="text-[#00fee6] font-mono">Authorization: Bearer &lt;token&gt;</code> request interceptor, and <code className="text-white font-mono">setUnauthorizedHandler(fn)</code> callback.</li>
+                <li><strong>Per-Request silent: true Opt-Out:</strong> Suppresses automatic error toast notifications for background polling calls (<code className="text-white font-mono">api.get('/url', &#123; silent: true &#125;)</code>).</li>
+                <li><strong>Toast De-duplication:</strong> Collapses parallel failing requests into 1 single alert using constant toast IDs (<code className="text-white font-mono">id: 'api-error-...'</code>).</li>
+                <li><strong>Automatic Console Telemetry:</strong> Logs <code className="text-[#00fee6] font-mono">API Sent:</code> and <code className="text-[#7ee787] font-mono">API Received:</code> in console for transparent debugging.</li>
+              </ul>
+            </div>
+          </div>
+          <RelatedCommands items={[{ label: "react set component", id: "command-set-generators" }, { label: "react watch", id: "command-watch" }]} />
         </div>
 
         {/* Component & Boilerplate Generators */}
         <div className="scroll-mt-24 mb-10">
           <SubSectionHeading id="command-set-generators" isHighlighted={highlightedElement === "command-set-generators"}>
-            react set [loader / printer / form]
+            react set [loader / printer / form / button / api]
           </SubSectionHeading>
           <p className="text-sm text-[#b9cac6] leading-relaxed mb-4">
             Production-grade component and page boilerplate generators that instantiate responsive layouts with zero manual overhead:
@@ -409,15 +577,22 @@ export const DocsPage = ({ highlightedElement }) => {
             </div>
 
             <div className="p-4 rounded-xl border border-white/5 bg-black/30">
-              <h4 className="text-xs font-mono font-bold text-[#7ee787] mb-1">Styled Form Generator (set form)</h4>
+              <h4 className="text-xs font-mono font-bold text-[#7ee787] mb-1">Enhanced Form Generator (set form / make form)</h4>
               <p className="text-xs text-[#b9cac6] leading-relaxed mb-3">
-                Scaffolds <code className="text-white font-mono">src/components/Form.jsx</code> pre-configured with Lucide React field icons, form state handlers, submission spinners, and <code className="text-white font-mono">react-hot-toast</code> notifications.
+                Scaffolds <code className="text-white font-mono">src/components/Form.jsx</code> pre-configured with strict real-time input sanitization, dimension unit parsing (<code className="text-[#00fee6] font-mono">vw</code> width, <code className="text-[#00fee6] font-mono">vh</code> height, <code className="text-[#00fee6] font-mono">rem</code> font size), mid-flight field locks, and top-center toasts:
               </p>
-              <CodeBlock code={`react set form -name -email -message\n# or inside zenith agent loop\n/set form`} />
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#b9cac6] mb-3">
+                <li><strong>Center-Aligned Glass Card:</strong> Center-aligned heading (<code className="text-white font-mono">text-center</code>), clean dark card without input left icons. Suppresses native browser validation popups (<code className="text-white font-mono">noValidate</code>).</li>
+                <li><strong>Top-Center Toaster:</strong> Configures centralized toast alerts (<code className="text-white font-mono">&lt;Toaster position="top-center" /&gt;</code>).</li>
+                <li><strong>Strict Real-Time Sanitization:</strong> Name (letters/spaces, max 25), Phone/Mobile (digits only, max 10), Pincode/ZIP (digits only, max 6), Age (digits 1-120), Email (max 30 + format regex), Password (min 6), URL (http/https prefix required).</li>
+                <li><strong>Submit Disable &amp; Field Locking:</strong> Submit button is disabled (<code className="text-white font-mono">opacity-50 cursor-not-allowed</code>) until all required fields contain text. Inputs receive <code className="text-white font-mono">disabled=&#123;isSubmitting&#125;</code> during pending requests with Enter key submission guard (<code className="text-white font-mono">if (isSubmitting) return</code>).</li>
+                <li><strong>Inline Submit Spinner:</strong> Displays inline spinning <code className="text-white font-mono">&lt;Loader2 className="animate-spin" /&gt;</code> with <code className="text-white font-mono">Submitting...</code> label during pending network requests.</li>
+              </ul>
+              <CodeBlock code={`react set form -name -email -mobile -pincode\n# or\nanshh make form`} />
             </div>
           </div>
 
-          <RelatedCommands items={[{ label: "react set --font", id: "command-set" }, { label: "react make", id: "command-make" }]} />
+          <RelatedCommands items={[{ label: "react set button", id: "command-set-button" }, { label: "react set api", id: "command-set-api" }, { label: "react make", id: "command-make" }]} />
         </div>
 
         {/* Set Configurator */}

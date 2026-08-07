@@ -45,8 +45,11 @@ export const App = () => {
     { id: "ui-launch", category: "Web UI Configurator", title: "Launch UI Wizard", excerpt: "react my-app --ui spins up local browser wizard on port 3002" },
     { id: "ui-packages", category: "Web UI Configurator", title: "Visual Configuration Options", excerpt: "Tailwind CSS, Axios, Router, Toastify, WebSocket, 3D parallax structure cards, path badges, batch package installs, bun/pnpm/yarn auto-detection" },
     { id: "ui-security", category: "Web UI Configurator", title: "Security & Safety Constraints", excerpt: "Binds to 127.0.0.1 with temporary single-use token, 3s heartbeat ping, session timeout blur overlay, automatic .env gitignore protection" },
-    { id: "command-run", category: "Command Suite", title: "react run (Dev Server)", excerpt: "Runs npm run dev -- --host 0.0.0.0, optional --port flag" },
-    { id: "command-set-generators", category: "Command Suite", title: "react set [loader/printer/form] (Component Generators)", excerpt: "Scaffolds src/components/Loader.jsx, src/pages/Printer.jsx with socket queue, or styled React Form with Lucide field icons" },
+    { id: "command-run", category: "Command Suite", title: "react run (Dev Server & Firefox)", excerpt: "Runs npm run dev -- --host 0.0.0.0, optional --port flag, Firefox Dev Edition (-f flag), streaming output" },
+    { id: "command-audit", category: "Command Suite", title: "react audit (Security Vulnerability Audit)", excerpt: "Interactive dependency vulnerability audit with character typing, direct/transitive badges, semver safety guidance & npm audit fix" },
+    { id: "command-set-button", category: "Command Suite", title: "react set button / make button (Button Generator)", excerpt: "Generates customizable Button.jsx with variant, size, dimension unit parsers (vw, vh, rem), inline spinner, hover effects & icons" },
+    { id: "command-set-api", category: "Command Suite", title: "react set api (Enterprise API Client Generator)", excerpt: "Generates Axios api.js client with method flags (-get, -post, -put, -delete, -patch, -auth), 15+ error status translations, fieldErrors, and silent opt-out" },
+    { id: "command-set-generators", category: "Command Suite", title: "react set [loader/printer/form/button/api] (Component Generators)", excerpt: "Scaffolds src/components/Loader.jsx, Printer.jsx, Button.jsx, styled React Form with input sanitization, or Enterprise API client" },
     { id: "command-set", category: "Command Suite", title: "react set [--font / --image] (Asset Configurator)", excerpt: "Scans local directories to generate @font-face registrations or export src/utils/images.js constants map" },
     { id: "command-env", category: "Command Suite", title: "react env [list/add/remove]", excerpt: "Rotates and views environment variables in local .env with automatic .gitignore security enforcement" },
     { id: "command-make", category: "Command Suite", title: "react make [f/dir/file]", excerpt: "Scaffolds folders and template files under src/ directory" },
@@ -110,7 +113,7 @@ export const App = () => {
     const allIds = [
       "installation", "zenith-agent", "setup-command", "favicon-title",
       "ui-launch", "ui-packages", "ui-security", "quick-file-creator",
-      "command-run", "command-set-generators", "command-set", "command-env", "command-make",
+      "command-run", "command-audit", "command-set-button", "command-set-api", "command-set-generators", "command-set", "command-env", "command-make",
       "command-asset", "command-doctor", "command-update", "command-list",
       "command-watch", "socket-diagnostics", "holographic-welcome",
       "git-initial-push", "git-subsequent-push"
@@ -190,6 +193,9 @@ export const App = () => {
       icon: <Settings size={14} className="text-[#00fee6]" />,
       items: [
         { label: "react run", targetId: "command-run" },
+        { label: "react audit", targetId: "command-audit" },
+        { label: "react set button", targetId: "command-set-button" },
+        { label: "react set api", targetId: "command-set-api" },
         { label: "react set component", targetId: "command-set-generators" },
         { label: "react set config", targetId: "command-set" },
         { label: "react env manager", targetId: "command-env" },
