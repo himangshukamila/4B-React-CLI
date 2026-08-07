@@ -236,7 +236,7 @@ export const App = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#12131a] text-[#e2e1eb] font-sans selection:bg-[#00fee6] selection:text-black overflow-x-hidden w-full max-w-full">
+    <div className="relative min-h-screen bg-[#12131a] text-[#e2e1eb] font-sans selection:bg-[#00fee6] selection:text-black w-full max-w-full">
       {isLoading && <LoadingPage onComplete={() => setIsLoading(false)} />}
       
       {/* Visual Canvas Backdrop */}

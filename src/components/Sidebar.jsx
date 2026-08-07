@@ -101,7 +101,7 @@ export const Sidebar = ({
       </button>
 
       <aside
-        className={`fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] w-72 bg-[#0c0d12] lg:bg-[#0c0d12]/70 lg:backdrop-blur-md border-r border-white/5 pt-6 pb-4 overflow-hidden z-30 transition-transform duration-300 lg:transform-none flex flex-col ${
+        className={`fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] w-72 bg-[#0c0d12] lg:bg-[#0c0d12]/70 lg:backdrop-blur-md border-r border-white/5 pt-6 pb-4 overflow-hidden z-30 transition-transform duration-300 lg:transform-none flex flex-col shrink-0 self-start ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >

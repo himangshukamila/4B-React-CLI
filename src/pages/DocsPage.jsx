@@ -137,7 +137,6 @@ export const DocsPage = ({ highlightedElement }) => {
           The <strong>Zenith CLI</strong> is an open source command-line interface helper built to coordinate Vite + React project structures, configurations, and packages.
         </p>
 
-        {/* Small version tag row */}
         <div className="flex items-center gap-2 mt-4">
           <span className="text-[10px] font-mono text-[#7ee787] bg-[#7ee787]/10 border border-[#7ee787]/20 px-2 py-0.5 rounded-full font-semibold">
             v1.0.0 Stable
