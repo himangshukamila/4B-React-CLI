@@ -1,0 +1,6 @@
+# http://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap URL (replace with your actual deployed website domain)
+Sitemap: https://yourdomain.com/sitemap.xml
