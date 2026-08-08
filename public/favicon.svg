@@ -1,33 +1,61 @@
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="monoTop" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee" />
-      <stop offset="100%" stop-color="#0891b2" />
-    </linearGradient>
-    <linearGradient id="monoSide" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#155e75" />
-      <stop offset="100%" stop-color="#0e7490" />
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d14" />
+      <stop offset="50%" stop-color="#121524" />
+      <stop offset="100%" stop-color="#07090e" />
     </linearGradient>
 
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="12" result="blur" />
+    <!-- Globe Ring Gradient -->
+    <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00fee6" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+
+    <!-- Terminal Prompt Gradient -->
+    <linearGradient id="promptGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00fee6" />
+      <stop offset="100%" stop-color="#60a5fa" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
   </defs>
 
-  <!-- Dark Background Container -->
-  <rect width="512" height="512" rx="128" fill="#030712" />
+  <!-- Dark Rounded Container -->
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" stroke="#1e2640" stroke-width="8" />
 
-  <!-- Outer Ambient Glow -->
-  <circle cx="256" cy="256" r="180" fill="#22d3ee" opacity="0.1" filter="blur(30px)" />
+  <!-- Ambient Glow Effect -->
+  <circle cx="256" cy="256" r="160" fill="#00fee6" opacity="0.15" filter="blur(40px)" />
 
-  <!-- Maximized Monolithic Pillars -->
-  <g stroke="#030712" stroke-width="12" stroke-linejoin="round">
-    <!-- Left Pillar -->
-    <polygon points="91,168 201,102 201,366 91,432" fill="url(#monoTop)" />
-    <!-- Middle Higher Pillar -->
-    <polygon points="201,102 311,36 311,300 201,366" fill="#67e8f9" />
-    <!-- Right Lower Pillar -->
-    <polygon points="311,212 421,146 421,410 311,476" fill="url(#monoSide)" />
-  </g>
+  <!-- Outer Globe Ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#globeGrad)" stroke-width="24" filter="url(#neonGlow)" />
+
+  <!-- Latitude / Longitude Ellipses (Globe Mesh Grid) -->
+  <ellipse cx="256" cy="256" rx="176" ry="70" fill="none" stroke="#00fee6" stroke-width="12" opacity="0.6" />
+  <ellipse cx="256" cy="256" rx="70" ry="176" fill="none" stroke="#3b82f6" stroke-width="12" opacity="0.6" />
+
+  <!-- Equator & Meridian Center Lines -->
+  <line x1="80" y1="256" x2="432" y2="256" stroke="#00fee6" stroke-width="12" opacity="0.7" stroke-dasharray="16 12" />
+  <line x1="256" y1="80" x2="256" y2="432" stroke="#3b82f6" stroke-width="12" opacity="0.7" stroke-dasharray="16 12" />
+
+  <!-- Center Terminal Prompt (>_) Node Badge -->
+  <rect x="166" y="176" width="180" height="160" rx="32" fill="#0b0f19" stroke="url(#globeGrad)" stroke-width="14" filter="url(#neonGlow)" />
+
+  <!-- CLI Prompt chevron > -->
+  <path d="M 200 220 L 240 256 L 200 292" fill="none" stroke="url(#promptGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- CLI Prompt cursor _ -->
+  <line x1="256" y1="292" x2="306" y2="292" stroke="#00fee6" stroke-width="20" stroke-linecap="round" />
+
+  <!-- Orbital Connection Dots -->
+  <circle cx="256" cy="80" r="16" fill="#00fee6" />
+  <circle cx="432" cy="256" r="16" fill="#3b82f6" />
+  <circle cx="256" cy="432" r="16" fill="#8b5cf6" />
+  <circle cx="80" cy="256" r="16" fill="#00fee6" />
 </svg>
