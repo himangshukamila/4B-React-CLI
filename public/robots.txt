@@ -2,5 +2,5 @@
 User-agent: *
 Allow: /
 
-# Sitemap URL (replace with your actual deployed website domain)
-Sitemap: https://yourdomain.com/sitemap.xml
+# Sitemap URL
+Sitemap: https://zenith-cli-1ae6.onrender.com/sitemap.xml
