@@ -12,8 +12,8 @@ export const HolographicDashboardDemo = () => {
       <div className="absolute bottom-1/4 right-1/3 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Info Tag */}
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5 text-[10px] font-mono text-[#b9cac6]/60 mb-8 uppercase tracking-wider relative z-10">
-        <Sparkles size={11} className="text-[#00fee6] animate-pulse" />
+      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/3 border border-white/5 text-[10px] font-mono text-obsidian-muted/60 mb-8 uppercase tracking-wider relative z-10">
+        <Sparkles size={11} className="text-obsidian-cyan animate-pulse" />
         <span>Holographic Dashboard Spec Preview</span>
       </div>
 
@@ -21,10 +21,10 @@ export const HolographicDashboardDemo = () => {
       <div className="relative w-48 h-48 flex items-center justify-center mb-8 z-10">
         
         {/* Outer dashed ring - rotates clockwise */}
-        <div className="absolute inset-0 rounded-full border border-dashed border-[#00fee6]/30 animate-spin-clockwise" />
+        <div className="absolute inset-0 rounded-full border border-dashed border-obsidian-cyan/30 animate-spin-clockwise" />
         
         {/* Inner dotted ring - rotates counter-clockwise */}
-        <div className="absolute inset-3 rounded-full border-2 border-dotted border-[#d2bbff]/20 animate-spin-counter-clockwise" />
+        <div className="absolute inset-3 rounded-full border-2 border-dotted border-obsidian-purple/20 animate-spin-counter-clockwise" />
 
         {/* Diagonal HUD indicators */}
         <div className="absolute inset-6 rounded-full border border-white/5 pointer-events-none" />
@@ -32,14 +32,14 @@ export const HolographicDashboardDemo = () => {
         <div className="absolute left-0 right-0 top-1/2 h-px bg-white/5 pointer-events-none" />
 
         {/* Central Floating Logo & Glow */}
-        <div className="w-16 h-16 rounded-2xl bg-[#12131a] border border-[#00fee6]/30 flex items-center justify-center shadow-[0_0_30px_rgba(0,254,230,0.15)] animate-float-glow relative z-10">
-          <Terminal size={32} className="text-[#00fee6]" />
+        <div className="w-16 h-16 rounded-2xl bg-obsidian-bg border border-obsidian-cyan/30 flex items-center justify-center shadow-[0_0_30px_rgba(0,254,230,0.15)] animate-float-glow relative z-10">
+          <Terminal size={32} className="text-obsidian-cyan" />
           
           {/* Subtle logo crosshairs */}
-          <span className="absolute -top-1 -left-1 w-2.5 h-2.5 border-t border-l border-[#00fee6]" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 border-t border-r border-[#00fee6]" />
-          <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 border-b border-l border-[#00fee6]" />
-          <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 border-b border-r border-[#00fee6]" />
+          <span className="absolute -top-1 -left-1 w-2.5 h-2.5 border-t border-l border-obsidian-cyan" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 border-t border-r border-obsidian-cyan" />
+          <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 border-b border-l border-obsidian-cyan" />
+          <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 border-b border-r border-obsidian-cyan" />
         </div>
       </div>
 
@@ -48,7 +48,7 @@ export const HolographicDashboardDemo = () => {
         <h3 className="text-3xl font-extrabold tracking-tight font-grotesk text-shine mb-2 select-none">
           ZENITH CLI
         </h3>
-        <p className="text-xs text-[#b9cac6] max-w-sm mx-auto leading-relaxed">
+        <p className="text-xs text-obsidian-muted max-w-sm mx-auto leading-relaxed">
           The ultimate terminal-bound developer environment for React. Structured with zero-latency builds and modular design presets.
         </p>
       </div>
@@ -59,12 +59,12 @@ export const HolographicDashboardDemo = () => {
           {
             title: "Quick Scaffolder",
             desc: "Generate components and hooks instantly.",
-            icon: <Cpu size={16} className="text-[#00fee6]" />
+            icon: <Cpu size={16} className="text-obsidian-cyan" />
           },
           {
             title: "Logs Interceptor",
             desc: "Pipes client API logs directly back to bash.",
-            icon: <Terminal size={16} className="text-[#d2bbff]" />
+            icon: <Terminal size={16} className="text-obsidian-purple" />
           },
           {
             title: "Browser Wizard",
@@ -81,12 +81,12 @@ export const HolographicDashboardDemo = () => {
                 {card.icon}
                 <span className="text-xs font-bold text-white font-grotesk">{card.title}</span>
               </div>
-              <p className="text-[10px] text-[#b9cac6] leading-relaxed pr-2">
+              <p className="text-[10px] text-obsidian-muted leading-relaxed pr-2">
                 {card.desc}
               </p>
             </div>
             
-            <div className="flex items-center gap-1 text-[9px] font-mono text-[#b9cac6]/40 group-hover:text-white transition-all">
+            <div className="flex items-center gap-1 text-[9px] font-mono text-obsidian-muted/40 group-hover:text-white transition-all">
               <span>Read Specs</span>
               <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
             </div>

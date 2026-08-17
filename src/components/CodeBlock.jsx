@@ -26,14 +26,14 @@ const highlightLine = (line, language) => {
 
       // Commands (first word of line)
       if (isFirstWord && token.match(/^(react|anshh|npm|chmod|pkg|node)$/)) {
-        parts.push(<span key={key++} className="text-[#00fee6] font-semibold">{token}</span>);
+        parts.push(<span key={key++} className="text-obsidian-cyan font-semibold">{token}</span>);
         isFirstWord = false;
         return;
       }
 
       // Subcommands
       if (token.match(/^(install|link|run|dev|build|watch|doctor|update|list|make|env|asset|outdated)$/)) {
-        parts.push(<span key={key++} className="text-[#d2bbff]">{token}</span>);
+        parts.push(<span key={key++} className="text-obsidian-purple">{token}</span>);
         isFirstWord = false;
         return;
       }
@@ -73,7 +73,7 @@ const highlightLine = (line, language) => {
         return;
       }
 
-      parts.push(<span key={key++} className="text-[#e2e1eb]">{token}</span>);
+      parts.push(<span key={key++} className="text-obsidian-text">{token}</span>);
       isFirstWord = false;
     });
 
@@ -104,11 +104,11 @@ const highlightLine = (line, language) => {
       const keywordSegments = remaining.split(jsKeywords);
       keywordSegments.forEach((seg) => {
         if (seg.match(jsKeywords)) {
-          parts.push(<span key={key++} className="text-[#d2bbff] font-semibold">{seg}</span>);
+          parts.push(<span key={key++} className="text-obsidian-purple font-semibold">{seg}</span>);
         } else if (seg.match(/\b(console|socket|io|window|document|Math)\b/)) {
-          parts.push(<span key={key++} className="text-[#00fee6]">{seg}</span>);
+          parts.push(<span key={key++} className="text-obsidian-cyan">{seg}</span>);
         } else {
-          parts.push(<span key={key++} className="text-[#e2e1eb]">{seg}</span>);
+          parts.push(<span key={key++} className="text-obsidian-text">{seg}</span>);
         }
       });
     } else {
@@ -119,9 +119,9 @@ const highlightLine = (line, language) => {
           const keywordSegments = before.split(jsKeywords);
           keywordSegments.forEach((seg) => {
             if (seg.match(jsKeywords)) {
-              parts.push(<span key={key++} className="text-[#d2bbff] font-semibold">{seg}</span>);
+              parts.push(<span key={key++} className="text-obsidian-purple font-semibold">{seg}</span>);
             } else {
-              parts.push(<span key={key++} className="text-[#e2e1eb]">{seg}</span>);
+              parts.push(<span key={key++} className="text-obsidian-text">{seg}</span>);
             }
           });
         }
@@ -132,14 +132,14 @@ const highlightLine = (line, language) => {
       // Remaining text after last string
       const after = remaining.slice(lastIndex);
       if (after) {
-        parts.push(<span key={key++} className="text-[#e2e1eb]">{after}</span>);
+        parts.push(<span key={key++} className="text-obsidian-text">{after}</span>);
       }
     }
 
     return <>{parts}</>;
   }
 
-  return <span className="text-[#e2e1eb]">{line}</span>;
+  return <span className="text-obsidian-text">{line}</span>;
 };
 
 export const CodeBlock = ({ code, language = "bash" }) => {
@@ -165,9 +165,9 @@ export const CodeBlock = ({ code, language = "bash" }) => {
     <div
       className={`relative group rounded-lg overflow-hidden my-5 transition-all duration-300 ${
         isHovered
-          ? "shadow-[0_0_20px_rgba(0,254,230,0.08)] border-[#00fee6]/20"
+          ? "shadow-[0_0_20px_rgba(0,254,230,0.08)] border-obsidian-cyan/20"
           : "border-white/10"
-      } border bg-[#09090b]`}
+      } border bg-obsidian-card`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -182,8 +182,8 @@ export const CodeBlock = ({ code, language = "bash" }) => {
           </div>
           {/* Language label */}
           <div className="flex items-center gap-1.5">
-            <Terminal size={12} className="text-[#b9cac6]/60" />
-            <span className="font-mono text-[10px] text-[#b9cac6]/60 uppercase tracking-wider">{language}</span>
+            <Terminal size={12} className="text-obsidian-muted/60" />
+            <span className="font-mono text-[10px] text-obsidian-muted/60 uppercase tracking-wider">{language}</span>
           </div>
         </div>
 
@@ -192,14 +192,14 @@ export const CodeBlock = ({ code, language = "bash" }) => {
           onClick={copyToClipboard}
           className={`flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded transition-all duration-200 cursor-pointer ${
             copied
-              ? "bg-[#00fee6]/10 text-[#00fee6] border border-[#00fee6]/20"
-              : "text-[#b9cac6] hover:text-[#00fee6] hover:bg-white/5 border border-transparent"
+              ? "bg-obsidian-cyan/10 text-obsidian-cyan border border-obsidian-cyan/20"
+              : "text-obsidian-muted/60 hover:text-obsidian-cyan hover:bg-white/5 border border-transparent"
           }`}
           title="Copy to clipboard"
         >
           {copied ? (
             <>
-              <Check size={12} className="text-[#00fee6]" />
+              <Check size={12} className="text-obsidian-cyan" />
               <span>Copied!</span>
             </>
           ) : (
@@ -221,11 +221,11 @@ export const CodeBlock = ({ code, language = "bash" }) => {
                 className="hover:bg-white/2 transition-colors group/line"
               >
                 {/* Line number */}
-                <td className="select-none text-right pr-4 pl-4 py-0 font-mono text-[11px] text-[#b9cac6]/25 group-hover/line:text-[#b9cac6]/50 transition-colors w-8 align-top leading-6 border-r border-white/[0.04]">
+                <td className="select-none text-right pr-4 pl-4 py-0 font-mono text-[11px] text-obsidian-muted/25 group-hover/line:text-obsidian-muted/50 transition-colors w-8 align-top leading-6 border-r border-white/4">
                   {idx + 1}
                 </td>
                 {/* Code content */}
-                <td className="pl-4 pr-4 py-0 font-mono text-sm text-[#e2e1eb] leading-6 whitespace-pre">
+                <td className="pl-4 pr-4 py-0 font-mono text-sm text-obsidian-text leading-6 whitespace-pre">
                   {line === "" ? (
                     <span>&nbsp;</span>
                   ) : (
@@ -239,7 +239,7 @@ export const CodeBlock = ({ code, language = "bash" }) => {
       </div>
 
       {/* Bottom fade gradient */}
-      <div className="h-px bg-gradient-to-r from-transparent via-[#00fee6]/10 to-transparent" />
+      <div className="h-px bg-linear-to-r from-transparent via-obsidian-cyan/10 to-transparent" />
     </div>
   );
 };
